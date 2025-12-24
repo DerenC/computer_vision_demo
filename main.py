@@ -3,28 +3,28 @@ from ultralytics import YOLO
 import cv2
 
 TARGET_CLASSES = {
-    # "person",
-    "backpack",
-    "umbrella",
-    "tie",
-    "bottle",
-    "cup",
-    "fork",
-    "knife",
-    "spoon",
-    "bowl",
-    "clock",
-    "chair",
-    "laptop",
-    "mouse",
-    "remote",
-    "cell phone",
-    "book",
-    "hair drier",
-    "toothbrush",
-    "tv",
-    "scissors",
-    "teddy bear",
+    # "person",     # 
+    "backpack",     # detected
+    "umbrella",     # detected
+    "tie",          # 
+    "bottle",       # detected
+    "cup",          # mug sometimes detected
+    "fork",         # detected
+    "knife",        # 
+    "spoon",        # detected only in bird eye view
+    "bowl",         # 
+    "clock",        # 
+    "chair",        # 
+    "laptop",       # detected
+    "mouse",        # detected only in bird eye view
+    "remote",       # mostly as cell phone, seldom as remote
+    "cell phone",   # detected
+    "book",         # detected
+    "hair drier",   # hardly detected
+    "toothbrush",   # 
+    "tv",           # 
+    "scissors",     # detected
+    "teddy bear",   # detected
 }   # Please follow class name from https://gist.github.com/rcland12/dc48e1963268ff98c8b2c4543e7a9be8
 
 def capitalise(cls_name):
@@ -54,16 +54,17 @@ while True:
     for box in result.boxes:
         cls_idx = int(box.cls[0])
         cls_name = model.names[cls_idx].lower()
+        cls_conf_score = round(float(box.conf[0]), 2)
 
         if cls_name in TARGET_CLASSES:
             xyxy = box.xyxy[0].tolist() # [x1, y1, x2, y2]
 
             x1, y1, x2, y2 = map(int, xyxy)
 
-            box_color = (0, 255, 0) # cuently green color
+            box_color = (0, 0, 255) # currently red color
             cv2.rectangle(frame, (x1, y1), (x2, y2), box_color, 3)
 
-            cv2.putText(frame, f"{capitalise(cls_name)}:", (x1, y1-10), cv2.FONT_HERSHEY_SIMPLEX, 0.9, box_color, 2)
+            cv2.putText(frame, f"{capitalise(cls_name)}:{cls_conf_score}", (x1, y1-10), cv2.FONT_HERSHEY_SIMPLEX, 0.9, box_color, 2)
 
     cv2.imshow("OBJECT DETECTION", frame)
 
