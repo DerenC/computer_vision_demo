@@ -22,7 +22,9 @@ TARGET_CLASSES = {
     "book",
     "hair drier",
     "toothbrush",
-    "tv"
+    "tv",
+    "scissors",
+    "teddy bear",
 }   # Please follow class name from https://gist.github.com/rcland12/dc48e1963268ff98c8b2c4543e7a9be8
 
 def capitalise(cls_name):
@@ -59,11 +61,11 @@ while True:
             x1, y1, x2, y2 = map(int, xyxy)
 
             box_color = (0, 255, 0) # cuently green color
-            cv2.rectangle(frame, (x1, y1), (x2, y2), box_color)
+            cv2.rectangle(frame, (x1, y1), (x2, y2), box_color, 3)
 
             cv2.putText(frame, f"{capitalise(cls_name)}:", (x1, y1-10), cv2.FONT_HERSHEY_SIMPLEX, 0.9, box_color, 2)
 
-    cv2.imshow(f"{capitalise(cls_name)} detected", frame)
+    cv2.imshow("OBJECT DETECTION", frame)
 
     if cv2.waitKey(1) & 0xFF == ord("q"):
         break
